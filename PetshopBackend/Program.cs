@@ -5,6 +5,8 @@ using PetshopBackend.Repositories.Interfaces;
 using PetshopBackend.Repositories;
 using PetshopBackend.Services;
 using System.Text;
+using PetshopBackend.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +29,10 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(key)
     };
 });
+
+// Configurar conexão com PostgreSQL
+builder.Services.AddDbContext<PetshopContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(MappingProfile));
